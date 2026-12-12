@@ -254,6 +254,97 @@ nav {
 .contact-card-value { font-size: 0.9rem; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
 .contact-card-value a { color: var(--accent); }
 
+.business-card-section {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.business-card-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.business-card-side {
+  aspect-ratio: 1.585 / 1;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.card-front {
+  gap: 20px;
+  padding: 28px;
+  background: var(--dark);
+  color: var(--white);
+}
+
+.card-monogram {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  flex: 0 0 62px;
+  place-items: center;
+  border: 2px solid var(--accent-lit);
+  border-radius: 50%;
+  color: var(--dark);
+  background: var(--white);
+  font-family: var(--fd);
+  font-size: 1.35rem;
+}
+
+.card-front strong,
+.card-front small,
+.card-front span {
+  display: block;
+}
+
+.card-front strong {
+  font-family: var(--fd);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.card-front small {
+  margin-top: 8px;
+  color: var(--accent-lit);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-front span {
+  margin-top: 4px;
+  color: var(--dark-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-back {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px;
+  border-top: 5px solid var(--accent);
+  background: var(--white);
+}
+
+.card-back strong {
+  margin-bottom: 14px;
+  font-family: var(--fd);
+  font-size: 1.55rem;
+}
+
+.card-back small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+
 /* ═══ FOOTER ═══ */
 footer {
   background: var(--dark); border-top: 1px solid var(--dark-border);
@@ -341,6 +432,8 @@ footer strong { color: var(--dark-muted); }
   .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .projects-grid { grid-template-columns: 1fr !important; }
   .contact-grid { grid-template-columns: 1fr !important; }
+  .business-card-preview { grid-template-columns: 1fr; }
+  .business-card-side { min-height: 190px; }
 }
 @media (max-width: 480px) {
   .skills-grid { grid-template-columns: 1fr !important; }
