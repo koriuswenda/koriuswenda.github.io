@@ -300,6 +300,77 @@ nav {
   line-height: 1.35;
 }
 
+.organization-section {
+  margin-top: 28px;
+}
+
+.organization-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.organization-card {
+  min-width: 0;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.82);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.organization-card-wide {
+  grid-column: 1 / -1;
+}
+
+.organization-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-lit);
+  box-shadow: 0 10px 24px rgba(22, 119, 189, 0.11);
+}
+
+.organization-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(22, 119, 189, 0.22);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 1.18rem;
+}
+
+.organization-card div:last-child {
+  min-width: 0;
+}
+
+.organization-card div:last-child > span {
+  display: block;
+  color: var(--accent);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.organization-card h3 {
+  margin: 2px 0;
+  color: var(--ink);
+  font-family: var(--fd);
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.organization-card p {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
 /* ═══ KEAHLIAN ═══ */
 .skill-tag {
   padding: 4px 12px; font-size: 0.78rem; font-weight: 500;
@@ -831,6 +902,7 @@ footer strong { color: var(--dark-muted); }
     background: var(--dark); border-bottom: 1px solid var(--dark-border);
     flex-direction: column; padding: 1.5rem 5%; gap: 1.25rem;
     .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .organization-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .nav-links.open { display: flex; }
   .hamburger { display: flex; }
@@ -855,7 +927,9 @@ footer strong { color: var(--dark-muted); }
 @media (max-width: 480px) {
   .skills-grid { grid-template-columns: 1fr !important; }
   .education-grid { grid-template-columns: 1fr; }
+  .organization-list { grid-template-columns: 1fr; }
   .education-card:last-child { grid-column: auto; }
+  .organization-card-wide { grid-column: auto; }
   .education-card {
     min-height: 78px;
   }
