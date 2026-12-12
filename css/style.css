@@ -910,7 +910,15 @@ footer strong { color: var(--dark-muted); }
   .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
   .hero-sub { margin-left: auto; margin-right: auto; }
   .hero-cta { justify-content: center; }
-  .hero-image-wrap { display: none !important; }
+  .hero-image-wrap {
+    display: flex !important;
+    margin: 8px auto 0;
+    padding: 0;
+  }
+  .hero-img-frame {
+    width: 210px;
+    height: 250px;
+  }
   .about-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
   .about-img { max-height: 70svh; }
   .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -940,6 +948,16 @@ footer strong { color: var(--dark-muted); }
   }
   .floating-btns { bottom: 1.25rem; right: 1.25rem; }
   .project-image { height: 180px; }
+  .project-image {
+    width: 100%;
+    min-height: 180px;
+  }
+  .project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
   .card-monogram {
     width: 54px;
     height: 54px;
