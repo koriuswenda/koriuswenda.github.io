@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Korius Wenda – Branding Personal</title>
+    <title>Korius Wenda | Web Developer & UI/UX Designer</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,6 +18,7 @@
 
     <!-- Fonts (opsional) -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <style>
         :root {
@@ -140,6 +141,10 @@
 </head>
 
 <body class="bg-slate-950 text-slate-100">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <button id="backToTop" type="button" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <!-- NAVBAR -->
     <nav class="fixed top-0 inset-x-0 z-50 bg-slate-950/70 backdrop-blur border-b border-white/10">
@@ -500,6 +505,51 @@
                             </a>
                         </div>
                     </article>
+                    <article class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 transition">
+                        <div class="aspect-video bg-slate-800/50 overflow-hidden">
+                            <img src="assets/img/proyek-gereja-baptis-kiwone.jpeg" alt="Sistem Informasi Pelayanan Gereja Baptis Kiwone" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-semibold">SISTEM INFORMASI PELAYANAN GEREJA BAPTIS KIWONE</h3>
+                            <p class="text-sm text-slate-400">Platform digital untuk pelayanan, informasi jemaat, dan administrasi gereja.</p>
+                        </div>
+                    </article>
+                    <article class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 transition">
+                        <div class="aspect-video bg-slate-800/50 overflow-hidden">
+                            <img src="assets/img/proyek-bpp-pgbp-papua.jpeg" alt="Badan Pelayan Pusat PGBP" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-semibold">WEBSITE BADAN PELAYAN PUSAT PGBP</h3>
+                            <p class="text-sm text-slate-400">Portal informasi dan koordinasi pelayanan gereja-gereja Baptis di Tanah Papua.</p>
+                        </div>
+                    </article>
+                    <article class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 transition">
+                        <div class="aspect-video bg-slate-800/50 overflow-hidden">
+                            <img src="assets/img/proyek-puskesmas-muara.jpeg" alt="Sistem Informasi Puskesmas Muara" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-semibold">SISTEM INFORMASI PUSKESMAS MUARA</h3>
+                            <p class="text-sm text-slate-400">Portal layanan kesehatan Puskesmas Muara, Kabupaten Lanny Jaya.</p>
+                        </div>
+                    </article>
+                    <article class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 transition">
+                        <div class="aspect-video bg-slate-800/50 overflow-hidden">
+                            <img src="assets/img/proyek-kpa-papua-pegunungan.jpeg" alt="Sistem Informasi KPA Papua Pegunungan" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-semibold">SISTEM INFORMASI KPA PAPUA PEGUNUNGAN</h3>
+                            <p class="text-sm text-slate-400">Portal informasi pencegahan dan penanganan HIV/AIDS untuk masyarakat Papua Pegunungan.</p>
+                        </div>
+                    </article>
+                    <article class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 transition">
+                        <div class="aspect-video bg-slate-800/50 overflow-hidden">
+                            <img src="assets/img/proyek-kopi-lani-mendek.jpeg" alt="Website Kopi Lani Mendek" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-semibold">WEBSITE Kopi Lani Mendek</h3>
+                            <p class="text-sm text-slate-400">Website promosi dan pemesanan untuk kopi asli hasil perkebunan Paga Mendek.</p>
+                        </div>
+                    </article>
         </div>
     </section>
     <div class="divider"></div>
@@ -660,7 +710,7 @@
 
     <footer class="border-t border-white/10">
         <div class="site-container py-10 text-center text-slate-400 text-sm">
-            © 2025 Koriuswenda.. Semua hak dilindungi.
+            © <span id="footerYear">2026</span> Korius Wenda. Semua hak dilindungi.
         </div>
     </footer>
 
@@ -715,6 +765,20 @@
             item.addEventListener('click', () => setActiveLink(item.getAttribute('href')));
         });
 
+        // Scroll progress, back-to-top, and dynamic footer
+        const scrollProgress = document.getElementById('scrollProgress');
+        const backToTop = document.getElementById('backToTop');
+        const updateScrollUi = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            scrollProgress.style.width = `${Math.min(progress, 100)}%`;
+            backToTop.classList.toggle('visible', window.scrollY > 520);
+        };
+        window.addEventListener('scroll', updateScrollUi, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+        updateScrollUi();
+
         // Contact form -> WhatsApp
         const contactForm = document.getElementById('contactForm');
         contactForm?.addEventListener('submit', (event) => {
@@ -724,7 +788,7 @@
             const email = (formData.get('email') || '').toString().trim();
             const phone = (formData.get('phone') || '').toString().trim();
             const message = (formData.get('message') || '').toString().trim();
-            const lines = ['Halo Kussa, saya ingin terhubung dari situs portofolio.'];
+            const lines = ['Halo Korius, saya ingin terhubung dari situs portofolio.'];
             if (fullName) lines.push(`Nama Lengkap: ${fullName}`);
             if (email) lines.push(`Email: ${email}`);
             if (phone) lines.push(`Nomor HP: ${phone}`);
