@@ -211,6 +211,54 @@ nav {
 .skill-tag.p { background: rgba(192,98,42,0.08); border-color: rgba(192,98,42,0.22); color: var(--accent); }
 
 /* ═══ PROYEK ═══ */
+.projects-grid {
+  max-width: 1120px;
+  margin-inline: auto;
+  gap: 16px;
+}
+
+.projects-grid > article {
+  min-width: 0;
+  transform: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.projects-grid > article:hover {
+  transform: translateY(-4px);
+}
+
+.project-image {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--dark-border);
+  background: #201a14;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+}
+
+.projects-grid .p-5 {
+  min-height: 190px;
+  padding: 16px;
+}
+
+.projects-grid .text-lg {
+  font-size: 1rem;
+  line-height: 1.28;
+}
+
+.projects-grid .text-\[0\.84rem\] {
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
 .tech-badge {
   padding: 3px 10px; font-size: 0.73rem; font-weight: 600;
   background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5);
@@ -434,8 +482,11 @@ footer strong { color: var(--dark-muted); }
   .contact-grid { grid-template-columns: 1fr !important; }
   .business-card-preview { grid-template-columns: 1fr; }
   .business-card-side { min-height: 190px; }
+  .projects-grid { max-width: 560px; }
+  .project-image { height: 210px; }
 }
 @media (max-width: 480px) {
   .skills-grid { grid-template-columns: 1fr !important; }
   .floating-btns { bottom: 1.25rem; right: 1.25rem; }
+  .project-image { height: 180px; }
 }
