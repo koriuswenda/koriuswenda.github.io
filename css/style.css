@@ -825,6 +825,20 @@ nav {
     break-inside: avoid;
     box-shadow: none;
   }
+
+  .card-back-brand p {
+    display: none !important;
+  }
+
+  .card-front-details,
+  .card-front-details span {
+    display: grid !important;
+  }
+
+  .card-front-details span {
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+  }
 }
 
 /* ═══ FOOTER ═══ */
@@ -926,9 +940,33 @@ footer strong { color: var(--dark-muted); }
   .contact-grid { grid-template-columns: 1fr !important; }
   .business-card-preview { grid-template-columns: 1fr; }
   .business-card-preview { max-width: 560px; margin-inline: auto; }
-  .business-card-side { min-height: 190px; }
-  .card-front { padding: 18px 20px; }
-  .card-front-details { max-width: 100%; }
+  .business-card-side {
+    min-height: 0;
+  }
+  .card-front {
+    padding: 20px 22px;
+  }
+  .card-front-copy {
+    width: 68%;
+  }
+  .card-front-details {
+    display: grid;
+    max-width: 100%;
+    gap: 5px;
+  }
+  .card-front-details span {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .card-photo-front {
+    width: 92px;
+    height: 92px;
+  }
+  .card-back {
+    gap: 16px;
+    padding: 20px;
+  }
   .projects-grid { max-width: 560px; }
   .project-image { height: 210px; }
 }
@@ -972,43 +1010,70 @@ footer strong { color: var(--dark-muted); }
   .card-front small,
   .card-front span,
   .card-kicker {
-    font-size: 0.52rem;
+    font-size: 0.48rem;
   }
   .card-front-details {
-    display: none;
+    display: grid;
+    gap: 3px;
+  }
+  .card-front-details span,
+  .card-front-details i {
+    font-size: 0.46rem;
+  }
+  .card-front-details i {
+    width: 12px;
   }
   .card-back {
-    gap: 12px;
-    padding: 18px;
+    gap: 8px;
+    padding: 12px;
   }
   .card-back-qr-wrap {
-    flex-basis: 78px;
-    padding: 6px;
+    flex-basis: 68px;
+    padding: 5px;
   }
   .card-qr {
-    width: 78px;
-    height: 78px;
+    width: 68px;
+    height: 68px;
   }
   .card-back-brand {
-    max-width: 160px;
+    max-width: 180px;
+  }
+  .card-back-title {
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .card-back-title strong {
+    font-size: 0.9rem;
+  }
+  .card-back-title .card-photo-back {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
   }
   .card-back-brand p {
-    font-size: 0.58rem;
+    font-size: 0.48rem;
+    line-height: 1.35;
+  }
+  .card-back-brand > span {
+    font-size: 0.48rem;
   }
   .card-photo-front {
-    right: 16px;
-    bottom: 22px;
-    width: 82px;
-    height: 82px;
+    right: 12px;
+    bottom: 16px;
+    width: 64px;
+    height: 64px;
   }
   .card-front-copy {
     width: 68%;
   }
   .card-front {
-    padding: 24px 20px;
+    padding: 14px 16px;
   }
-  .card-front-details span:nth-child(n+4) {
-    display: none;
+  .card-front-copy > strong {
+    margin-top: 8px;
+  }
+  .card-name-line {
+    margin: 7px 0 8px;
   }
 }
 
